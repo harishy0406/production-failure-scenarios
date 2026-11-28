@@ -10,9 +10,9 @@ Handling containerization breakdowns, container orchestrator state failures, inf
 - Persistent Volume (PV) claim attachments and storage lockouts
 
 ## Scenario Index
-| Scenario | Focus Tech | Severity | Status |
-|---|---|---|---|
-| Docker Container Crash Loop | Docker, Compose | P1 | Planned |
-| Kubernetes Pod CrashLoopBackOff | Kubernetes, kind/minikube | P1 | Planned |
-| S3 Bucket Object Deletion | LocalStack / AWS | P2 | Planned |
-| Persistent Volume Storage Detachment | Kubernetes | P2 | Planned |
+| Scenario | Focus Tech | Severity | Status | Path |
+|---|---|---|---|---|
+| Docker Container Crash Loop | Docker, Compose, Linux | P1 | Draft | [docker-container-crash-loop](./docker-container-crash-loop/) |
+| Kubernetes Pod CrashLoopBackOff | Kubernetes, kind/minikube | P1 | Planned | `k8s-pod-crash-loop` |
+| S3 Bucket Object Deletion | LocalStack / AWS | P2 | Planned | `s3-object-deletion` |
+| Persistent Volume Storage Detachment | Kubernetes | P2 | Planned | `pv-detachment` |
