@@ -1,0 +1,11 @@
+services:
+  worker:
+    image: python:3.11-alpine
+    container_name: scenario-crash-loop
+    working_dir: /app
+    command: ["sh", "/app/entrypoint.sh"]
+    volumes:
+      - ./run:/app/run
+      - ./entrypoint.sh:/app/entrypoint.sh:ro
+      - ./app.py:/app/app.py:ro
+    restart: on-failure:5
