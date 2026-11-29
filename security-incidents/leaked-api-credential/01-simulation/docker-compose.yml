@@ -1,0 +1,12 @@
+services:
+  gateway:
+    image: python:3.11-alpine
+    container_name: scenario-auth-gateway
+    working_dir: /app
+    command: ["python", "-u", "auth_gateway.py"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./auth_gateway.py:/app/auth_gateway.py:ro
+      - ./tokens.json:/app/tokens.json
+    restart: on-failure:5
