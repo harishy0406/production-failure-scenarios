@@ -10,8 +10,8 @@ Case studies focused on incident containment, credential revocation, audit foren
 - Emergency credential rotation and session revocation
 
 ## Scenario Index
-| Scenario | Focus Tech | Severity | Status |
-|---|---|---|---|
-| Leaked Production API Credential | IAM, Vault, Git | P1 | Planned |
-| Over-Permissive Service Account | IAM, RBAC | P1 | Planned |
-| Infrastructure Configuration Drift | Terraform, Ansible | P2 | Planned |
+| Scenario | Focus Tech | Severity | Status | Path |
+|---|---|---|---|---|
+| Leaked Production API Credential | Docker, Python, Bash, Git | P1 | Draft | [leaked-api-credential](./leaked-api-credential/) |
+| Over-Permissive Service Account | IAM, RBAC | P1 | Planned | `over-permissive-sa` |
+| Infrastructure Configuration Drift | Terraform, Ansible | P2 | Planned | `config-drift` |
