@@ -1,0 +1,15 @@
+# Prometheus Watchdog Heartbeat Alert Rule
+# Continuously fires to prove that the Prometheus -> Alertmanager -> Receiver pipeline is operational.
+
+groups:
+  - name: pipeline_heartbeat
+    rules:
+      - alert: Watchdog
+        expr: vector(1)
+        for: 1m
+        labels:
+          severity: none
+          team: sre
+        annotations:
+          summary: "Watchdog heartbeat alert"
+          description: "This alert is always firing by design. An external snitch service expects this notification every 5 minutes. If this notification stops, the alerting pipeline has failed."
