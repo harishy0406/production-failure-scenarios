@@ -10,8 +10,8 @@ Scenarios addressing failures in telemetry pipelines, missed alerts, monitoring 
 - Grafana dashboard service outages and visualization blind spots
 
 ## Scenario Index
-| Scenario | Focus Tech | Severity | Status |
-|---|---|---|---|
-| Alertmanager Route Black Hole | Prometheus, Alertmanager | P1 | Planned |
-| Telemetry Ingestion Disk Saturation | Prometheus / VictoriaMetrics | P1 | Planned |
-| Log Pipeline Buffer Overflow | Fluentbit, Vector | P2 | Planned |
+| Scenario | Focus Tech | Severity | Status | Path |
+|---|---|---|---|---|
+| Alertmanager Route Black Hole | Prometheus, Alertmanager, Docker | P1 | Draft | [alertmanager-blackhole](./alertmanager-blackhole/) |
+| Telemetry Ingestion Disk Saturation | Prometheus / VictoriaMetrics | P1 | Planned | `telemetry-disk-full` |
+| Log Pipeline Buffer Overflow | Fluentbit, Vector | P2 | Planned | `log-buffer-overflow` |

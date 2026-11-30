@@ -27,7 +27,7 @@ Failure Simulation -> Forensic RCA -> Recovery Solutions -> Validation -> Preven
 | [application-failures/](./application-failures/) | Process crashes, API timeouts, memory leaks | [App Startup Crash](./application-failures/startup-crash/), Upstream Timeout |
 | [cloud-infrastructure/](./cloud-infrastructure/) | Containers, orchestrators, cloud storage | [Docker Crash Loop](./cloud-infrastructure/docker-container-crash-loop/), Kubernetes Pod Failure |
 | [security-incidents/](./security-incidents/) | Leaked credentials, misconfigured IAM, containment | [Leaked API Credential](./security-incidents/leaked-api-credential/), Over-Permissive Roles |
-| [monitoring-and-alerting/](./monitoring-and-alerting/) | Telemetry failures, broken alerting routes | Alertmanager Black Hole, Telemetry Disk Full |
+| [monitoring-and-alerting/](./monitoring-and-alerting/) | Telemetry failures, broken alerting routes | [Alertmanager Black Hole](./monitoring-and-alerting/alertmanager-blackhole/), Telemetry Disk Full |
 
 ---
 
