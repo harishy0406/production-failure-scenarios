@@ -1,0 +1,16 @@
+global:
+  resolve_timeout: 1m
+
+route:
+  group_by: ['alertname', 'cluster', 'service']
+  group_wait: 2s
+  group_interval: 2s
+  repeat_interval: 10m
+  # Catch-all receiver ensures no alert is dropped
+  receiver: 'oncall-webhook'
+
+receivers:
+  - name: 'oncall-webhook'
+    webhook_configs:
+      - url: 'http://mock_receiver:5001/webhook'
+        send_resolved: true

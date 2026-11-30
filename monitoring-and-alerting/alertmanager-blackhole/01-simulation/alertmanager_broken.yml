@@ -1,0 +1,25 @@
+global:
+  resolve_timeout: 1m
+
+# Broken routing tree: default receiver drops alerts
+route:
+  group_by: ['alertname']
+  group_wait: 2s
+  group_interval: 2s
+  repeat_interval: 10m
+  receiver: 'blackhole'
+  routes:
+    # Overly strict child route: only alerts with tier=Tier1 get delivered
+    - matchers:
+        - severity = critical
+        - tier = Tier1
+      receiver: 'oncall-webhook'
+
+receivers:
+  - name: 'blackhole'
+    # Empty receiver drops alerts silently
+
+  - name: 'oncall-webhook'
+    webhook_configs:
+      - url: 'http://mock_receiver:5001/webhook'
+        send_resolved: true

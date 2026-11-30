@@ -1,0 +1,25 @@
+services:
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: scenario-alertmanager
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yml"
+      - "--storage.path=/alertmanager"
+      - "--web.enable-lifecycle"
+    restart: on-failure:5
+
+  mock_receiver:
+    image: python:3.11-alpine
+    container_name: scenario-mock-receiver
+    working_dir: /app
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./mock_receiver.py:/app/mock_receiver.py:ro
+      - ./received_alerts.log:/app/received_alerts.log
+    command: ["python", "-u", "mock_receiver.py"]
+    restart: on-failure:5
