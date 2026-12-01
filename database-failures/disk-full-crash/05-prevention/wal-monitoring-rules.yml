@@ -1,0 +1,31 @@
+groups:
+  - name: postgres_disk_and_wal_alerts
+    rules:
+      - alert: PostgresDiskUsageHigh
+        expr: |
+          (node_filesystem_size_bytes{mountpoint="/var/lib/postgresql/data"} - node_filesystem_avail_bytes{mountpoint="/var/lib/postgresql/data"})
+          / node_filesystem_size_bytes{mountpoint="/var/lib/postgresql/data"} > 0.80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PostgreSQL data volume above 80% capacity"
+          description: "Volume {{ $labels.mountpoint }} on {{ $labels.instance }} is {{ $value | humanizePercentage }} full."
+
+      - alert: PostgresInactiveReplicationSlot
+        expr: pg_replication_slots_active == 0
+        for: 30m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Inactive PostgreSQL replication slot retaining WAL"
+          description: "Slot {{ $labels.slot_name }} on {{ $labels.instance }} has been inactive for 30+ minutes and may exhaust pg_wal."
+
+      - alert: PostgresWalArchiveFailures
+        expr: increase(pg_stat_archiver_failed_count[10m]) > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL WAL archive_command is failing"
+          description: "Unarchived WAL segments are accumulating in pg_wal on {{ $labels.instance }}."
