@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scenario-pg-diskfull
+    restart: "no"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: orders_db
+    command:
+      - "postgres"
+      - "-c"
+      - "wal_level=logical"
+      - "-c"
+      - "max_replication_slots=4"
+      - "-c"
+      - "max_wal_size=64MB"
+      - "-c"
+      - "min_wal_size=32MB"
+      - "-c"
+      - "logging_collector=on"
+      - "-c"
+      - "log_directory=log"
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data:size=96m
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
