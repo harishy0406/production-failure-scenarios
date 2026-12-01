@@ -12,7 +12,7 @@ This directory houses realistic database failure simulations, forensic root caus
 | Scenario | Focus Tech | Severity | Status | Path |
 |---|---|---|---|---|
 | Accidental Database Deletion | PostgreSQL, Docker | P0 | Draft | [database-deletion](./database-deletion/) |
-| Disk-Full Database Crash | PostgreSQL, Linux | P0 | Planned | `disk-full-crash` |
+| Disk-Full Database Crash | PostgreSQL, Linux | P0 | Draft | [disk-full-crash](./disk-full-crash/) |
 | Connection Pool Exhaustion | PostgreSQL, PgBouncer | P1 | Planned | `pool-exhaustion` |
 | Database Corruption | PostgreSQL, Linux | P1 | Planned | `data-corruption` |
 | Replication Lag & Desync | MySQL / Postgres | P2 | Planned | `replication-failure` |
