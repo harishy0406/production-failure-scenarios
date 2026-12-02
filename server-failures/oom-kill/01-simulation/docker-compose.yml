@@ -1,0 +1,11 @@
+services:
+  worker:
+    build: .
+    container_name: scenario-oom-worker
+    restart: "no"
+    mem_limit: 64m
+    memswap_limit: 64m
+    environment:
+      MAX_CACHE_ITEMS: "${MAX_CACHE_ITEMS:-0}"
+    ports:
+      - "8085:8080"
