@@ -1,0 +1,21 @@
+groups:
+  - name: container_oom_alerts
+    rules:
+      - alert: ContainerMemoryWorkingSetHigh
+        expr: |
+          container_memory_working_set_bytes{container!=""}
+          / container_spec_memory_limit_bytes{container!=""} > 0.80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Container memory working set above 80% of cgroup limit"
+          description: "Container {{ $labels.container }} is using {{ $value | humanizePercentage }} of its memory limit."
+
+      - alert: ContainerOOMKilled
+        expr: increase(container_oom_events_total[5m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "Kernel OOM killer terminated container process"
+          description: "Cgroup OOM event detected for {{ $labels.container }} (Exit Code 137)."
