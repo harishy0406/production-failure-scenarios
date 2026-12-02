@@ -13,7 +13,7 @@ Simulations and recovery patterns addressing host-level infrastructure, operatin
 | Scenario | Focus Tech | Severity | Status | Path |
 |---|---|---|---|---|
 | Disk Space Exhaustion | Linux, Docker, Python | P0 | Draft | [disk-space-exhaustion](./disk-space-exhaustion/) |
-| Out Of Memory (OOM) Kill | Linux, cgroups | P0 | Planned | `oom-kill` |
+| Out Of Memory (OOM) Kill | Linux, cgroups | P0 | Draft | [oom-kill](./oom-kill/) |
 | High CPU Saturation | Linux | P0 | Planned | `high-cpu` |
 | Critical Daemon Termination | systemd, Linux | P1 | Planned | `daemon-termination` |
 | Filesystem Corruption & Read-Only Remount | Linux kernel | P2 | Planned | `fs-corruption` |
