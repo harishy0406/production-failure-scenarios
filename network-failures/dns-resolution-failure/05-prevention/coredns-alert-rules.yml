@@ -1,0 +1,21 @@
+groups:
+  - name: coredns_resolution_alerts
+    rules:
+      - alert: CoreDNSServfailSpike
+        expr: |
+          sum(rate(coredns_dns_responses_total{rcode="SERVFAIL"}[2m]))
+          / sum(rate(coredns_dns_responses_total[2m])) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CoreDNS SERVFAIL rate above 5%"
+          description: "CoreDNS is returning SERVFAIL for {{ $value | humanizePercentage }} of DNS queries."
+
+      - alert: CoreDNSPanicDetected
+        expr: increase(coredns_panics_total[5m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "CoreDNS panic detected"
+          description: "CoreDNS recorded a runtime panic on {{ $labels.instance }}."
