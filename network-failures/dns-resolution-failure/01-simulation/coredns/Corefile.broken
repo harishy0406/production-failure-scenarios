@@ -1,0 +1,6 @@
+.:53 {
+    forward . 127.0.0.1:53
+    log
+    errors
+    reload 2s
+}
