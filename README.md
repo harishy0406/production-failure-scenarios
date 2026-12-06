@@ -23,7 +23,7 @@ Failure Simulation -> Forensic RCA -> Recovery Solutions -> Validation -> Preven
 |---|---|---|
 | [database-failures/](./database-failures/) | Availability, replication, corruption, data loss | [Accidental DB Deletion](./database-failures/database-deletion/), [Disk-Full Crash](./database-failures/disk-full-crash/) |
 | [server-failures/](./server-failures/) | OS stability, compute/memory exhaustion, storage | [Disk Space Exhaustion](./server-failures/disk-space-exhaustion/), [OOM Kill](./server-failures/oom-kill/), High CPU |
-| [network-failures/](./network-failures/) | DNS, TLS expiry, firewall misconfigurations, routing | [TLS Certificate Expiry](./network-failures/tls-cert-expiry/), DNS Failure |
+| [network-failures/](./network-failures/) | DNS, TLS expiry, firewall misconfigurations, routing | [TLS Certificate Expiry](./network-failures/tls-cert-expiry/), [DNS Failure](./network-failures/dns-resolution-failure/) |
 | [application-failures/](./application-failures/) | Process crashes, API timeouts, memory leaks | [App Startup Crash](./application-failures/startup-crash/), Upstream Timeout |
 | [cloud-infrastructure/](./cloud-infrastructure/) | Containers, orchestrators, cloud storage | [Docker Crash Loop](./cloud-infrastructure/docker-container-crash-loop/), Kubernetes Pod Failure |
 | [security-incidents/](./security-incidents/) | Leaked credentials, misconfigured IAM, containment | [Leaked API Credential](./security-incidents/leaked-api-credential/), Over-Permissive Roles |
