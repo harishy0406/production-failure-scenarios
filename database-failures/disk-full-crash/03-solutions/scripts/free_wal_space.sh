@@ -7,7 +7,7 @@ DB_USER="${2:-postgres}"
 DB_NAME="${3:-orders_db}"
 
 echo "=== [1/4] Checking container state ==="
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "Container ${CONTAINER_NAME} is stopped. Attempting to start..."
     docker start "$CONTAINER_NAME"
     sleep 3

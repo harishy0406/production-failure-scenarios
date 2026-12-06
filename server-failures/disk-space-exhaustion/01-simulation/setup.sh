@@ -12,7 +12,7 @@ echo "Waiting for app to start writing logs..."
 sleep 3
 
 # Verify the container is running
-if ! docker ps --format '{{.Names}}' | grep -q "^scenario-disk-exhaustion$"; then
+if ! grep -q "^scenario-disk-exhaustion$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Container failed to start."
     exit 1
 fi

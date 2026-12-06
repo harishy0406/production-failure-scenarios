@@ -6,7 +6,7 @@ CONTAINER_NAME="scenario-tls-expiry"
 TARGET_PORT="8443"
 
 echo "=== [1/4] Checking Container Runtime State ==="
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "[FAIL] Container ${CONTAINER_NAME} is not running!"
     exit 1
 fi
@@ -39,7 +39,7 @@ echo "=== [4/4] Testing HTTPS Application Response ==="
 RESPONSE=$(curl -sk "https://localhost:${TARGET_PORT}/" || true)
 echo "Response: $RESPONSE"
 
-if echo "$RESPONSE" | grep -q '"status":"healthy"'; then
+if grep -q '"status":"healthy"' <<< "$RESPONSE"; then
     echo "[PASS] HTTPS request returned healthy response."
 else
     echo "[FAIL] Unexpected response from HTTPS service!"

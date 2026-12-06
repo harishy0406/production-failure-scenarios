@@ -9,7 +9,7 @@ CONTAINER_NAME="scenario-pg-diskfull"
 
 echo "=== [WARNING] Simulating PostgreSQL Disk-Full Crash ==="
 
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Container ${CONTAINER_NAME} is not running. Run setup.sh first."
     exit 1
 fi
@@ -32,7 +32,7 @@ END \$\$;
 
 sleep 2
 
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "=== [INCIDENT CONFIRMED] PostgreSQL container crashed due to disk exhaustion! ==="
     docker logs --tail 20 "$CONTAINER_NAME" || true
 else

@@ -7,7 +7,7 @@ CERTS_DIR="${SCRIPT_DIR}/certs"
 CONTAINER_NAME="scenario-tls-expiry"
 
 echo "Checking if container is online..."
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Container ${CONTAINER_NAME} is not running. Run setup.sh first."
     exit 1
 fi

@@ -5,7 +5,7 @@ set -euo pipefail
 CONTAINER_NAME="${1:-scenario-tls-expiry}"
 
 echo "Checking if container $CONTAINER_NAME is running..."
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Container $CONTAINER_NAME is not running."
     exit 1
 fi

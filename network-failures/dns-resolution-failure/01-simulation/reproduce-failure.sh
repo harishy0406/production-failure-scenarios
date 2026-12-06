@@ -7,7 +7,7 @@ cd "$SCRIPT_DIR"
 
 echo "=== [WARNING] Simulating CoreDNS Resolution Failure ==="
 
-if ! docker ps --format '{{.Names}}' | grep -q "^scenario-coredns$"; then
+if ! grep -q "^scenario-coredns$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: scenario-coredns is not running. Run setup.sh first."
     exit 1
 fi

@@ -14,7 +14,7 @@ docker compose up -d
 echo "=== [3/3] Waiting for service health readiness ==="
 sleep 3
 
-if ! docker ps --format '{{.Names}}' | grep -q "^scenario-startup-crash$"; then
+if ! grep -q "^scenario-startup-crash$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Container failed to start."
     exit 1
 fi

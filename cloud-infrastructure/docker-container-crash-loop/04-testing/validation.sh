@@ -8,7 +8,7 @@ CONTAINER_NAME="scenario-crash-loop"
 HEALTH_FILE="${SIMULATION_DIR}/run/worker.health"
 
 echo "=== [1/4] Checking Container Runtime State ==="
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "[FAIL] Container ${CONTAINER_NAME} is not running!"
     exit 1
 fi

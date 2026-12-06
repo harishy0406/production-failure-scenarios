@@ -9,6 +9,6 @@ echo "Tearing down simulation container..."
 docker compose down --remove-orphans
 
 echo "Cleaning up volume directory..."
-rm -rf "${SCRIPT_DIR}/run"
+rm -rf "${SCRIPT_DIR:?}/run"
 
 echo "Teardown complete."

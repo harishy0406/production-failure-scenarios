@@ -15,7 +15,7 @@ docker compose up -d
 echo "=== [3/3] Waiting for Alertmanager and Receiver readiness ==="
 sleep 4
 
-if ! docker ps --format '{{.Names}}' | grep -q "^scenario-alertmanager$"; then
+if ! grep -q "^scenario-alertmanager$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Alertmanager container failed to start."
     exit 1
 fi

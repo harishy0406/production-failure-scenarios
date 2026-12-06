@@ -22,7 +22,7 @@ docker compose up -d
 echo "=== [3/3] Waiting for Gateway Health Readiness ==="
 sleep 3
 
-if ! docker ps --format '{{.Names}}' | grep -q "^scenario-auth-gateway$"; then
+if ! grep -q "^scenario-auth-gateway$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Container failed to start."
     exit 1
 fi

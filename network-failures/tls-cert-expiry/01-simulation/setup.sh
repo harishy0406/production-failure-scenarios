@@ -21,7 +21,7 @@ docker compose up -d
 echo "Waiting for Nginx readiness..."
 sleep 2
 
-if ! docker ps --format '{{.Names}}' | grep -q "^scenario-tls-expiry$"; then
+if ! grep -q "^scenario-tls-expiry$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Container failed to start."
     exit 1
 fi

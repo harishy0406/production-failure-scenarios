@@ -7,7 +7,7 @@ HEALTH_URL="http://localhost:8080/health"
 API_URL="http://localhost:8080/"
 
 echo "=== [1/4] Checking Container State ==="
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "[FAIL] Container ${CONTAINER_NAME} is not running!"
     exit 1
 fi
@@ -25,9 +25,9 @@ echo "=== [2/4] Testing Health Endpoint ($HEALTH_URL) ==="
 HEALTH_RESP=$(curl -s "$HEALTH_URL" || true)
 echo "Health Response: $HEALTH_RESP"
 
-if echo "$HEALTH_RESP" | grep -q '"status": "healthy"'; then
+if grep -q '"status": "healthy"' <<< "$HEALTH_RESP"; then
     echo "[PASS] Health endpoint returned healthy status."
-elif echo "$HEALTH_RESP" | grep -q '"status":"healthy"'; then
+elif grep -q '"status":"healthy"' <<< "$HEALTH_RESP"; then
     echo "[PASS] Health endpoint returned healthy status."
 else
     echo "[FAIL] Unexpected response from health endpoint!"
@@ -38,9 +38,9 @@ echo "=== [3/4] Testing Service API ($API_URL) ==="
 API_RESP=$(curl -s "$API_URL" || true)
 echo "API Response: $API_RESP"
 
-if echo "$API_RESP" | grep -q '"service": "auth-service"'; then
+if grep -q '"service": "auth-service"' <<< "$API_RESP"; then
     echo "[PASS] Service API responded with valid metadata."
-elif echo "$API_RESP" | grep -q '"service":"auth-service"'; then
+elif grep -q '"service":"auth-service"' <<< "$API_RESP"; then
     echo "[PASS] Service API responded with valid metadata."
 else
     echo "[FAIL] Unexpected response from service API!"

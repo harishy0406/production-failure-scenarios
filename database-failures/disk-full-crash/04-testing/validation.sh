@@ -7,7 +7,7 @@ DB_USER="${2:-postgres}"
 DB_NAME="${3:-orders_db}"
 
 echo "=== [1/4] Checking Container & PostgreSQL Readiness ==="
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "[FAIL] Container ${CONTAINER_NAME} is not running!"
     exit 1
 fi

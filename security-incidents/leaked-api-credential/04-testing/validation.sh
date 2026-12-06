@@ -9,7 +9,7 @@ LEAKED_TOKEN="prod_adm_991823abf10928"
 GATEWAY_URL="http://localhost:8080/admin/data"
 
 echo "=== [1/4] Checking Gateway Container Health ==="
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "[FAIL] Container ${CONTAINER_NAME} is not running!"
     exit 1
 fi

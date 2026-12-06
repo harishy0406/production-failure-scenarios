@@ -7,7 +7,7 @@ HEALTH_URL="${2:-http://localhost:8085/health}"
 INGEST_URL="${3:-http://localhost:8085/ingest}"
 
 echo "=== [1/4] Checking Container Runtime & Health ==="
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "[FAIL] Container ${CONTAINER_NAME} is not running!"
     exit 1
 fi
@@ -20,7 +20,7 @@ fi
 echo "[PASS] Worker responded: $HEALTH_JSON"
 
 echo "=== [2/4] Verifying Bounded Cache Configuration ==="
-if echo "$HEALTH_JSON" | grep -q '"max_cache_items": 0'; then
+if grep -q '"max_cache_items": 0' <<< "$HEALTH_JSON"; then
     echo "[FAIL] MAX_CACHE_ITEMS is still 0 (unbounded)!"
     exit 1
 fi

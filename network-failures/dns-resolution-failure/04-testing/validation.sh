@@ -10,7 +10,7 @@ EXPECTED_IP="172.28.0.20"
 
 echo "=== [1/4] Checking Container Runtime Health ==="
 for c in "$DNS_CONTAINER" "scenario-dns-api" "$CLIENT_CONTAINER"; do
-    if ! docker ps --format '{{.Names}}' | grep -q "^${c}$"; then
+    if ! grep -q "^${c}$" < <(docker ps --format '{{.Names}}'); then
         echo "[FAIL] Container ${c} is not running!"
         exit 1
     fi
@@ -27,7 +27,7 @@ echo "[PASS] ${TARGET_HOST} resolved to ${RESOLVED_IP}."
 
 echo "=== [3/4] Verifying NOERROR DNS Response Status ==="
 DIG_STATUS=$(docker exec "$CLIENT_CONTAINER" dig +time=2 +tries=1 "@${DNS_SERVER}" "$TARGET_HOST" | grep -E "status: " || true)
-if ! echo "$DIG_STATUS" | grep -q "status: NOERROR"; then
+if ! grep -q "status: NOERROR" <<< "$DIG_STATUS"; then
     echo "[FAIL] Unexpected DNS status: ${DIG_STATUS}"
     exit 1
 fi

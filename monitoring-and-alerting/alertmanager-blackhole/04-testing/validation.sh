@@ -6,12 +6,12 @@ ALERTMANAGER_URL="http://localhost:9093"
 RECEIVER_URL="http://localhost:5001"
 
 echo "=== [1/4] Checking Container Runtime Health ==="
-if ! docker ps --format '{{.Names}}' | grep -q "^scenario-alertmanager$"; then
+if ! grep -q "^scenario-alertmanager$" < <(docker ps --format '{{.Names}}'); then
     echo "[FAIL] Alertmanager container is not running!"
     exit 1
 fi
 
-if ! docker ps --format '{{.Names}}' | grep -q "^scenario-mock-receiver$"; then
+if ! grep -q "^scenario-mock-receiver$" < <(docker ps --format '{{.Names}}'); then
     echo "[FAIL] Mock receiver container is not running!"
     exit 1
 fi
@@ -55,7 +55,7 @@ sleep 4
 
 ALERTS_RECEIVED=$(curl -s "${RECEIVER_URL}/alerts" || true)
 
-if echo "$ALERTS_RECEIVED" | grep -q "$CANARY_NAME"; then
+if grep -q "$CANARY_NAME" <<< "$ALERTS_RECEIVED"; then
     echo "[PASS] Webhook receiver confirmed receipt of canary notification!"
 else
     echo "[FAIL] Canary notification did not reach the receiver!"

@@ -9,7 +9,7 @@ CONTAINER_NAME="scenario-alertmanager"
 
 echo "=== [WARNING] Simulating Alertmanager Route Black Hole ==="
 
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Container ${CONTAINER_NAME} is not running. Execute setup.sh first."
     exit 1
 fi

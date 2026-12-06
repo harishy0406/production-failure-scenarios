@@ -9,7 +9,7 @@ CONTAINER_NAME="scenario-oom-worker"
 
 echo "=== [WARNING] Simulating Cgroup OOM Kill ==="
 
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "Error: Container ${CONTAINER_NAME} is not running. Run setup.sh first."
     exit 1
 fi

@@ -6,7 +6,7 @@ CONTAINER_NAME="scenario-disk-exhaustion"
 MOUNT_PATH="/var/log/app"
 
 echo "=== [1/4] Checking Container Runtime State ==="
-if ! docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
+if ! grep -q "^${CONTAINER_NAME}$" < <(docker ps --format '{{.Names}}'); then
     echo "[FAIL] Container ${CONTAINER_NAME} is not running!"
     exit 1
 fi
