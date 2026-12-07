@@ -1,0 +1,22 @@
+services:
+  upstream:
+    build: .
+    container_name: scenario-api-upstream
+    command: ["python3", "-u", "/app/upstream.py"]
+    environment:
+      INITIAL_DELAY_SEC: "${INITIAL_DELAY_SEC:-0.05}"
+    ports:
+      - "9001:9000"
+
+  gateway:
+    build: .
+    container_name: scenario-api-gateway
+    command: ["python3", "-u", "/app/gateway.py"]
+    depends_on:
+      - upstream
+    environment:
+      UPSTREAM_URL: "http://upstream:9000/charge"
+      UPSTREAM_TIMEOUT_SEC: "${UPSTREAM_TIMEOUT_SEC:-0}"
+      CIRCUIT_BREAKER_ENABLED: "${CIRCUIT_BREAKER_ENABLED:-false}"
+    ports:
+      - "8086:8080"
