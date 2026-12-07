@@ -13,7 +13,7 @@ Simulations covering application runtimes, microservices interactions, deploymen
 | Scenario | Focus Tech | Severity | Status | Path |
 |---|---|---|---|---|
 | Application Crash on Startup | Python, Docker, Bash | P0 | Draft | [startup-crash](./startup-crash/) |
-| Upstream Dependency Timeout | REST / gRPC | P0 | Planned | `api-timeout` |
+| Upstream Dependency Timeout | REST / gRPC | P0 | Draft | [api-timeout](./api-timeout/) |
 | HTTP 500 Spike After Release | Web App / API Gateway | P1 | Planned | `500-spike` |
 | Bad Deployment Rollback | CI/CD / Docker | P1 | Planned | `bad-deployment-rollback` |
 | Application Memory Leak | Java / Node / Python | P2 | Planned | `memory-leak` |
