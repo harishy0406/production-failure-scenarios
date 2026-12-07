@@ -1,0 +1,21 @@
+groups:
+  - name: api_timeout_and_pool_alerts
+    rules:
+      - alert: UpstreamDependencyLatencyHigh
+        expr: |
+          histogram_quantile(0.95, sum(rate(http_client_request_duration_seconds_bucket[2m])) by (le, target)) > 2.0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Upstream dependency P95 latency above 2s"
+          description: "Calls to {{ $labels.target }} have P95 latency of {{ $value }}s."
+
+      - alert: GatewayWorkerPoolSaturated
+        expr: gateway_active_workers / gateway_max_workers > 0.85
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Gateway worker pool above 85% saturation"
+          description: "Worker pool on {{ $labels.instance }} is {{ $value | humanizePercentage }} utilized."
