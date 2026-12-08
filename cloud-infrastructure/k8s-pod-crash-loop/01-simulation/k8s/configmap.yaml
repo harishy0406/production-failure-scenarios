@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orders-config
+  namespace: crashloop-lab
+data:
+  APP_ENV: "production"
+  DB_HOST: "postgres.crashloop-lab.svc.cluster.local"
+  LOG_LEVEL: "INFO"

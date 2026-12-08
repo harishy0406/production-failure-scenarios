@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-worker
+  namespace: crashloop-lab
+  labels:
+    app: orders-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders-worker
+  template:
+    metadata:
+      labels:
+        app: orders-worker
+    spec:
+      containers:
+        - name: worker
+          image: python:3.11-alpine
+          command:
+            - python3
+            - -u
+            - -c
+            - |
+              import http.server, os, sys
+              print("[BOOT] Validating runtime environment...", flush=True)
+              if not os.environ.get("DB_HOST"):
+                  print("[FATAL] Missing required DB_HOST environment variable!", flush=True)
+                  sys.exit(1)
+              class H(http.server.BaseHTTPRequestHandler):
+                  def do_GET(self):
+                      if self.path == "/healthz":
+                          self.send_response(200)
+                          self.end_headers()
+                          self.wfile.write(b'{"status":"ok"}')
+                          return
+                      self.send_response(404)
+                      self.end_headers()
+                  def log_message(self, *args):
+                      pass
+              print("[READY] orders-worker listening on :8080", flush=True)
+              http.server.HTTPServer(("", 8080), H).serve_forever()
+          envFrom:
+            - configMapRef:
+                name: orders-config
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "32Mi"
+              cpu: "50m"
+            limits:
+              memory: "64Mi"
+              cpu: "200m"
