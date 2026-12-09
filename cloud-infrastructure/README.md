@@ -14,5 +14,5 @@ Handling containerization breakdowns, container orchestrator state failures, inf
 |---|---|---|---|---|
 | Docker Container Crash Loop | Docker, Compose, Linux | P1 | Draft | [docker-container-crash-loop](./docker-container-crash-loop/) |
 | Kubernetes Pod CrashLoopBackOff | Kubernetes, kind/minikube | P1 | Draft | [k8s-pod-crash-loop](./k8s-pod-crash-loop/) |
-| S3 Bucket Object Deletion | LocalStack / AWS | P2 | Planned | `s3-object-deletion` |
+| S3 Bucket Object Deletion | LocalStack / AWS | P2 | Draft | [s3-object-deletion](./s3-object-deletion/) |
 | Persistent Volume Storage Detachment | Kubernetes | P2 | Planned | `pv-detachment` |
