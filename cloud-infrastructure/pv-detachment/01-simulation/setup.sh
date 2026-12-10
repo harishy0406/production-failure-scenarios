@@ -8,7 +8,7 @@ cd "$SCRIPT_DIR"
 CLUSTER_NAME="pv-detachment-test"
 
 echo "=== [1/4] Creating kind cluster ==="
-if kind get clusters | grep -q "^${CLUSTER_NAME}$"; then
+if grep -q "^${CLUSTER_NAME}$" < <(kind get clusters); then
     echo "Cluster ${CLUSTER_NAME} already exists"
 else
     cat > /tmp/kind-config.yaml << 'EOF'

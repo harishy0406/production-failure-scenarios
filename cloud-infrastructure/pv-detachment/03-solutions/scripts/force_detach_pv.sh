@@ -52,7 +52,7 @@ echo "=== Deleting VolumeAttachment to force detach ==="
 kubectl delete volumeattachment "$VA" --wait=false
 
 echo "=== Waiting for VolumeAttachment to be deleted ==="
-for i in {1..30}; do
+for _ in {1..30}; do
     if ! kubectl get volumeattachment "$VA" >/dev/null 2>&1; then
         echo "VolumeAttachment deleted"
         break

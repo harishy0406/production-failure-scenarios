@@ -42,8 +42,7 @@ fi
 
 echo "=== [4/4] Verifying application data integrity ==="
 # Test PostgreSQL connectivity and data
-kubectl exec "$POD" -n "$NAMESPACE" -- pg_isready -U postgres > /dev/null 2>&1
-if [[ $? -eq 0 ]]; then
+if kubectl exec "$POD" -n "$NAMESPACE" -- pg_isready -U postgres > /dev/null 2>&1; then
     echo "PASS: PostgreSQL accepting connections"
 else
     echo "FAIL: PostgreSQL not ready"
