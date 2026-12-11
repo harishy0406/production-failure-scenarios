@@ -1,0 +1,67 @@
+version: "3.8"
+
+services:
+  localstack:
+    image: localstack/localstack:3.5
+    container_name: vm-termination-localstack
+    ports:
+      - "4566:4566"
+      - "4510-4559:4510-4559"
+    environment:
+      - SERVICES=ec2,ecs
+      - DEBUG=1
+      - DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "localstack-data:/var/lib/localstack"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  kind-control-plane:
+    image: kindest/node:v1.28.0
+    container_name: vm-termination-kind-control
+    privileged: true
+    ports:
+      - "6443:6443"
+    volumes:
+      - "kind-data:/var/lib/kubelet"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    command: ["/usr/local/bin/entrypoint", "/sbin/init"]
+    depends_on:
+      localstack:
+        condition: service_healthy
+
+  kind-worker-1:
+    image: kindest/node:v1.28.0
+    container_name: vm-termination-kind-worker1
+    privileged: true
+    volumes:
+      - "kind-worker1-data:/var/lib/kubelet"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    command: ["/usr/local/bin/entrypoint", "/sbin/init"]
+    depends_on:
+      kind-control-plane:
+        condition: service_started
+
+  kind-worker-2:
+    image: kindest/node:v1.28.0
+    container_name: vm-termination-kind-worker2
+    privileged: true
+    volumes:
+      - "kind-worker2-data:/var/lib/kubelet"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    command: ["/usr/local/bin/entrypoint", "/sbin/init"]
+    depends_on:
+      kind-control-plane:
+        condition: service_started
+
+volumes:
+  localstack-data:
+  kind-data:
+  kind-worker1-data:
+  kind-worker2-data:

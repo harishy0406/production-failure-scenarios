@@ -16,3 +16,4 @@ Handling containerization breakdowns, container orchestrator state failures, inf
 | Kubernetes Pod CrashLoopBackOff | Kubernetes, kind/minikube | P1 | Draft | [k8s-pod-crash-loop](./k8s-pod-crash-loop/) |
 | S3 Bucket Object Deletion | LocalStack / AWS | P2 | Draft | [s3-object-deletion](./s3-object-deletion/) |
 | Persistent Volume Storage Detachment | Kubernetes | P2 | Draft | [pv-detachment](./pv-detachment/) |
+| Cloud VM/Node Termination | AWS EC2, Kubernetes, LocalStack | P1 | Draft | [vm-node-termination](./vm-node-termination/) |
