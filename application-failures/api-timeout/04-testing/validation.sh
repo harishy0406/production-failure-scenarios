@@ -14,6 +14,12 @@ for c in "scenario-api-upstream" "scenario-api-gateway"; do
 done
 echo "[PASS] Both simulation containers are running."
 
+if ! curl -sf "${GATEWAY_URL}/health" >/dev/null; then
+    echo "[FAIL] Gateway /health endpoint did not return HTTP 200!"
+    exit 1
+fi
+echo "[PASS] Gateway /health is responding."
+
 echo "=== [2/4] Verifying Bounded Timeout & Circuit Breaker Config ==="
 STATUS_JSON=$(curl -sf "${GATEWAY_URL}/status" || true)
 if [ -z "$STATUS_JSON" ]; then
