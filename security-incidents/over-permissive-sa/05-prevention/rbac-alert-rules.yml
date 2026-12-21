@@ -1,0 +1,21 @@
+groups:
+  - name: kubernetes_rbac_security_alerts
+    rules:
+      - alert: KubeWildcardClusterRoleBindingCreated
+        expr: |
+          increase(apiserver_audit_event_total{objectRef_resource="clusterrolebindings",verb=~"create|update|patch"}[5m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "ClusterRoleBinding modified in cluster"
+          description: "Review recent ClusterRoleBinding change on {{ $labels.instance }} to confirm least-privilege compliance."
+
+      - alert: KubeRbacForbiddenSpike
+        expr: |
+          sum(rate(apiserver_request_total{code="403"}[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spike in Kubernetes API 403 Forbidden responses"
+          description: "Sustained 403 rate ({{ $value }}/s) may indicate misconfigured RBAC or probing from a compromised pod."
