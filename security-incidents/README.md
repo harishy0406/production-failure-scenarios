@@ -13,5 +13,5 @@ Case studies focused on incident containment, credential revocation, audit foren
 | Scenario | Focus Tech | Severity | Status | Path |
 |---|---|---|---|---|
 | Leaked Production API Credential | Docker, Python, Bash, Git | P1 | Draft | [leaked-api-credential](./leaked-api-credential/) |
-| Over-Permissive Service Account | IAM, RBAC | P1 | Planned | `over-permissive-sa` |
+| Over-Permissive Service Account | IAM, RBAC | P1 | Draft | [over-permissive-sa](./over-permissive-sa/) |
 | Infrastructure Configuration Drift | Terraform, Ansible | P2 | Planned | `config-drift` |
