@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: reporting-admin-role
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["*"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: reporting-overpermissive-binding
+subjects:
+  - kind: ServiceAccount
+    name: reporting-sa
+    namespace: rbac-lab
+roleRef:
+  kind: ClusterRole
+  name: reporting-admin-role
+  apiGroup: rbac.authorization.k8s.io

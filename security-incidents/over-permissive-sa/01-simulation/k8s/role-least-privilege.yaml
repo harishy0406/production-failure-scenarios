@@ -1,0 +1,23 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: reporting-reader-role
+  namespace: rbac-lab
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps", "pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: reporting-reader-binding
+  namespace: rbac-lab
+subjects:
+  - kind: ServiceAccount
+    name: reporting-sa
+    namespace: rbac-lab
+roleRef:
+  kind: Role
+  name: reporting-reader-role
+  apiGroup: rbac.authorization.k8s.io
