@@ -8,7 +8,6 @@ cd "$SCRIPT_DIR/../.."
 echo "=== [1/6] Verifying all nodes healthy ==="
 NODES_JSON=$(docker exec vm-termination-kind-control kubectl get nodes -o json)
 READY_COUNT=$(echo "$NODES_JSON" | jq '[.items[] | select(.status.conditions[] | select(.type=="Ready" and .status=="True"))] | length')
-TOTAL_WORKERS=$(echo "$NODES_JSON" | jq '[.items[] | select(.metadata.labels."node-role.kubernetes.io/control-plane" != "true")] | length')
 
 if [[ "$READY_COUNT" -ge 2 ]]; then
     echo "PASS: At least 2 nodes Ready (control plane + workers)"

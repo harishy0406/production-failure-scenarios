@@ -21,7 +21,7 @@ done
 echo "=== [3/5] Waiting for kind control plane ==="
 sleep 10
 for _ in {1..60}; do
-    if docker exec vm-termination-kind-control kubectl get nodes --no-headers 2>/dev/null | grep -q "Ready"; then
+    if grep -q "Ready" < <(docker exec vm-termination-kind-control kubectl get nodes --no-headers 2>/dev/null); then
         echo "Kind control plane is ready"
         break
     fi
